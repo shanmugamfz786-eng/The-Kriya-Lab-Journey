@@ -1,7 +1,7 @@
-import { createFileRoute, useNavigate, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate, redirect } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { bi, useLang } from "@/lib/i18n";
-import { Mail, Lock, User, Eye, EyeOff, ShieldCheck, MapPin, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
+import { Mail, Lock, User, Eye, EyeOff, ShieldCheck, MapPin, CheckCircle, AlertCircle, Loader2, ArrowLeft } from "lucide-react";
 import authAvatar from "@/assets/images/auth-avatar.png";
 import { useAuth, getStoredUser } from "@/lib/auth-store";
 import { showAlert } from "@/lib/alert";
@@ -517,6 +517,15 @@ export function AuthPage({
 
       {/* Left Column: Perfectly Centered on Sign In and Sign Up, Zero Scroll */}
       <div className="relative w-full lg:w-1/2 flex flex-col items-center justify-center bg-velvet-deep text-white px-6 sm:px-10 md:px-12 lg:px-14 z-10 shadow-2xl h-screen overflow-hidden py-4 sm:py-6">
+
+        {/* Top-left Back to Home button */}
+        <Link
+          to="/"
+          className="absolute top-5 left-5 sm:top-6 sm:left-6 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/90 backdrop-blur-md transition-all hover:border-gold/50 hover:bg-white/15 hover:text-gold"
+        >
+          <ArrowLeft className="size-3.5" />
+          <span>{t(bi("Back", "முகப்பு"))}</span>
+        </Link>
 
         {/* Ambient subtle glow */}
         <div className="pointer-events-none absolute -top-20 -left-20 w-80 h-80 bg-gold/10 rounded-full blur-3xl" />
