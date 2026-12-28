@@ -1,32 +1,15 @@
-import { createFileRoute, Link, useNavigate, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import heroImage from "@/assets/hero-breath.jpg";
 import heroVideo from "@/assets/Hero-sections.mp4";
 import { home, koshas, settings, ui } from "@/content/site";
 import { bi, useLang } from "@/lib/i18n";
 import { CTARow, Eyebrow, Section } from "@/components/Primitives";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { useAuth, getStoredUser } from "@/lib/auth-store";
-import { AuthPage } from "./auth";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
-  validateSearch: (search: Record<string, unknown>): { redirect?: string | undefined; mode?: "signin" | "signup" | undefined } => ({
-    redirect: typeof search["redirect"] === "string" ? search["redirect"] : undefined,
-    mode: search["mode"] === "signup" ? "signup" : search["mode"] === "signin" ? "signin" : undefined,
-  }),
-  beforeLoad: ({ search }) => {
-    if (typeof window !== "undefined") {
-      const stored = getStoredUser();
-      if (!stored) {
-        throw redirect({
-          to: "/auth",
-          search: { mode: search.mode || "signin", redirect: search.redirect },
-          replace: true,
-        });
-      }
-    }
-  },
   head: () => ({
     meta: [
       { title: "THE KRIYA LAB — Transform Your self with Kriya Yoga" },
@@ -51,19 +34,6 @@ function Index() {
   const { user, isAuthenticated } = useAuth();
   const effectiveUser = user || (typeof window !== "undefined" ? getStoredUser() : null);
   const effectiveAuth = isAuthenticated || Boolean(effectiveUser);
-  const search = Route.useSearch();
-  const navigate = useNavigate();
-
-  // If user is not authenticated, do not show home page; redirect to sign in page
-  useEffect(() => {
-    if (!effectiveAuth) {
-      navigate({ to: "/auth", search: { mode: "signin" }, replace: true });
-    }
-  }, [effectiveAuth, navigate]);
-
-  if (!effectiveAuth) {
-    return <AuthPage initialMode={search.mode || "signin"} redirectPath={search.redirect} />;
-  }
 
   const ta = lang === "ta";
 

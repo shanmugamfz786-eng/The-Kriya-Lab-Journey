@@ -8,7 +8,7 @@ import { ui } from "@/content/site";
 import { listPublicPrograms } from "@/lib/programs.functions";
 import { type ProgramItem, fetchAllPrograms, INITIAL_PROGRAMS, getLocalPrograms } from "@/lib/programs-api";
 import { CollectEnquiryModal } from "@/components/CollectEnquiryModal";
-import { useAuth } from "@/lib/auth-store";
+import { useAuth, getStoredUser } from "@/lib/auth-store";
 import { enrollProgram, useEnrollments } from "@/lib/enrollment-store";
 import { showAlert } from "@/lib/alert";
 import { cn } from "@/lib/utils";
@@ -51,6 +51,7 @@ function ProgramPage() {
   const { id } = Route.useParams();
   const { t, lang } = useLang();
   const { isAuthenticated, user } = useAuth();
+  const effectiveAuth = isAuthenticated || Boolean(user) || (typeof window !== "undefined" && Boolean(getStoredUser()));
   const { currency: geoCurrency, currencySymbol, formatPrice, isIndia } = useGeo();
   const [isCollectModalOpen, setCollectModalOpen] = useState(false);
   const [currency, setCurrency] = useState<string>(() => geoCurrency || (isIndia ? "INR" : "USD"));
@@ -73,6 +74,8 @@ function ProgramPage() {
   if (!program) {
     throw notFound();
   }
+
+  const enrollRedirectTarget = `/enroll?program=${encodeURIComponent(String(program.id))}&currency=${encodeURIComponent(currency)}`;
 
   const { enrolledIds } = useEnrollments(user?.id);
   const isEnrolled = enrolledIds.includes(program.id);
@@ -333,8 +336,12 @@ function ProgramPage() {
                       {t(bi("Already Enrolled", "ஏற்கனவே பதிவு செய்யப்பட்டது"))}
                     </div>
                     <Link
-                      to="/enroll"
-                      search={{ program: String(program.id), currency }}
+                      to={effectiveAuth ? "/enroll" : "/auth"}
+                      search={
+                        effectiveAuth
+                          ? { program: String(program.id), currency }
+                          : { mode: "signin", redirect: enrollRedirectTarget }
+                      }
                       className="rounded-full border border-border bg-background px-5 py-2 text-center text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors flex items-center justify-center gap-1.5"
                     >
                       {t(bi("Enroll Again", "மீண்டும் பதிவு செய்யவும்"))} &rarr;
@@ -342,8 +349,12 @@ function ProgramPage() {
                   </div>
                 ) : (
                   <Link
-                    to="/enroll"
-                    search={{ program: String(program.id), currency }}
+                    to={effectiveAuth ? "/enroll" : "/auth"}
+                    search={
+                      effectiveAuth
+                        ? { program: String(program.id), currency }
+                        : { mode: "signin", redirect: enrollRedirectTarget }
+                    }
                     className="rounded-full bg-velvet px-5 py-2.5 text-center text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary shadow-xs cursor-pointer flex items-center justify-center gap-2"
                   >
                     <span>{t(bi("Enroll", "பதிவு செய்க"))}</span>
