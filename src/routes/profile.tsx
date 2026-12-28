@@ -271,7 +271,7 @@ export function ProfilePage() {
             <button
               type="button"
               onClick={() => {
-                logout("/auth?mode=signin");
+                logout("/");
               }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 transition-all cursor-pointer"
             >

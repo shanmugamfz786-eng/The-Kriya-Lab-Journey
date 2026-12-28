@@ -375,7 +375,7 @@ export function VelzonLayout({ children }: VelzonLayoutProps) {
                       type="button"
                       onClick={() => {
                         setUserDropdownOpen(false);
-                        logout("/auth?mode=signin");
+                        logout("/");
                       }}
                       className="flex w-full items-center gap-2.5 px-4 py-2 text-xs text-rose-600 hover:bg-rose-50 transition-colors font-medium cursor-pointer"
                     >

@@ -215,7 +215,7 @@ export function useAuth() {
     }
   };
 
-  const logout = (redirectTo: string = "/auth?mode=signin") => {
+  const logout = (redirectTo: string = "/") => {
     if (typeof window !== "undefined") {
       localStorage.removeItem(STORAGE_KEY_USER);
       localStorage.removeItem(STORAGE_KEY_TOKEN);

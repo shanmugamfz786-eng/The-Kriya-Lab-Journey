@@ -460,7 +460,7 @@ export function Header() {
                     type="button"
                     onClick={() => {
                       setOpen(false);
-                      logout("/auth?mode=signin");
+                      logout("/");
                     }}
                     className="flex w-full items-center justify-between rounded-xl p-3 text-rose-400 transition-all hover:bg-rose-500/10 hover:text-rose-300"
                   >
