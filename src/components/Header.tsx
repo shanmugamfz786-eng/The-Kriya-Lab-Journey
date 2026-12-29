@@ -285,7 +285,7 @@ export function Header() {
     setOpen(false);
   }, [location.pathname]);
 
-  const isTransparent = isHome && !scrolled && !open && !isAuthenticated;
+  const isTransparent = isHome && !scrolled && !open;
 
   return (
     <>
