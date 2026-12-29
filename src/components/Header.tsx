@@ -19,7 +19,6 @@ import { bi, useLang } from "@/lib/i18n";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { useAuth, getStoredUser } from "@/lib/auth-store";
 import { cn } from "@/lib/utils";
-import { CountryCurrencySwitcher } from "@/components/CountryCurrencySwitcher";
 
 /** Grouped navigation items for the comprehensive Luxury Drawer */
 const navigationGroups = [
@@ -343,11 +342,6 @@ export function Header() {
 
           {/* Right: Tools & Actions */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 pl-2 sm:pl-3 lg:pl-4 border-l border-white/10 shrink-0">
-            {/* Country & Currency Switcher (Always visible with verified status) */}
-            <div className="flex items-center">
-              <CountryCurrencySwitcher isTransparent={isTransparent} />
-            </div>
-
             {/* Language Switcher */}
             <div className="hidden sm:block">
               <LanguageSwitcher isTransparent={isTransparent} />
